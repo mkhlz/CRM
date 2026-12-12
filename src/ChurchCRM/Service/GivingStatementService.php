@@ -385,9 +385,6 @@ class GivingStatementService
     {
         $person = str_starts_with($key, 'person-') ? PersonQuery::create()->findPk((int) substr($key, 7)) : null;
         $deceasedName = $person !== null && $person->getDateDeceased() !== null ? $person->getFullName() : null;
-        if ($deceasedName !== null) {
-            $person = null;
-        }
         $family = $person !== null ? $person->getFamily() : $payments[0]->getFamily();
 
         if ($person !== null) {
